@@ -28,20 +28,18 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Set up JDK 21 (Temurin)
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
 
-      - name: Validate Gradle Wrapper
-        uses: gradle/actions/wrapper-validation@v4
-
-      - name: Set up Gradle with caching
-        uses: gradle/actions/setup-gradle@v4
+      - name: Set up Gradle with wrapper validation and caching
+        uses: gradle/actions/setup-gradle@v6
         with:
+          validate-wrappers: true
           cache-read-only: ${{ github.ref != 'refs/heads/main' }}
 
       - name: Set up Android SDK and accept licenses
@@ -154,7 +152,7 @@ jobs:
 
       - name: Upload Release APK artifact
         if: success() && (inputs.artifact_format == 'apk' || inputs.artifact_format == 'both')
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: nihongo-academy-release-${{ steps.signing.outputs.signing_mode }}-apk-${{ github.run_number }}
           path: app/build/outputs/apk/release/*.apk
@@ -163,7 +161,7 @@ jobs:
 
       - name: Upload Release AAB artifact
         if: success() && (inputs.artifact_format == 'aab' || inputs.artifact_format == 'both')
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: nihongo-academy-release-${{ steps.signing.outputs.signing_mode }}-aab-${{ github.run_number }}
           path: app/build/outputs/bundle/release/*.aab
