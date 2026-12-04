@@ -1,0 +1,171 @@
+name: Android Release Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      artifact_format:
+        description: 'Release artifact format to build'
+        required: true
+        default: 'both'
+        type: choice
+        options:
+          - both
+          - apk
+          - aab
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release-build:
+    name: Prepare Release Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Validate Gradle Wrapper
+        uses: gradle/actions/wrapper-validation@v4
+
+      - name: Set up Gradle with caching
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+
+      - name: Set up Android SDK and accept licenses
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          if [ -z "$SDK_ROOT" ] || [ ! -d "$SDK_ROOT" ]; then
+            echo "::error::Android SDK not found in runner environment."
+            exit 1
+          fi
+          SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          if [ -x "$SDKMANAGER" ]; then
+            yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+            "$SDKMANAGER" --install "platform-tools" "platforms;android-36.1" || \
+              "$SDKMANAGER" --install "platform-tools" "platforms;android-36"
+          fi
+
+      - name: Detect release signing configuration
+        id: signing
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "${RELEASE_KEYSTORE_BASE64:-}" ] && [ -n "${STORE_PASSWORD:-}" ] && [ -n "${KEY_PASSWORD:-}" ]; then
+            KEYSTORE_FILE="$RUNNER_TEMP/my-upload-key.jks"
+            printf '%s' "$RELEASE_KEYSTORE_BASE64" | tr -d '\r\n' | base64 --decode > "$KEYSTORE_FILE"
+            chmod 600 "$KEYSTORE_FILE"
+            echo "signing_mode=signed" >> "$GITHUB_OUTPUT"
+            echo "keystore_path=$KEYSTORE_FILE" >> "$GITHUB_OUTPUT"
+            echo "Release signing secrets detected. Building SIGNED release artifacts."
+          else
+            INIT_SCRIPT="$RUNNER_TEMP/unsigned-release.init.gradle"
+            cat << 'EOF' > "$INIT_SCRIPT"
+          allprojects {
+              afterEvaluate {
+                  def androidExt = extensions.findByName("android")
+                  if (androidExt != null && androidExt.hasProperty("buildTypes")) {
+                      def releaseType = androidExt.buildTypes.findByName("release")
+                      if (releaseType != null) {
+                          releaseType.signingConfig = null
+                      }
+                  }
+              }
+          }
+          EOF
+            echo "signing_mode=unsigned" >> "$GITHUB_OUTPUT"
+            echo "init_script=$INIT_SCRIPT" >> "$GITHUB_OUTPUT"
+            echo "Release signing secrets are not configured. Building UNSIGNED release artifacts."
+          fi
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x ./gradlew
+
+      - name: Build release variant
+        env:
+          ARTIFACT_FORMAT: ${{ inputs.artifact_format }}
+          SIGNING_MODE: ${{ steps.signing.outputs.signing_mode }}
+          KEYSTORE_PATH: ${{ steps.signing.outputs.keystore_path }}
+          INIT_SCRIPT: ${{ steps.signing.outputs.init_script }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          TASKS=""
+          case "$ARTIFACT_FORMAT" in
+            apk)
+              TASKS=":app:assembleRelease"
+              ;;
+            aab)
+              TASKS=":app:bundleRelease"
+              ;;
+            both)
+              TASKS=":app:assembleRelease :app:bundleRelease"
+              ;;
+            *)
+              echo "::error::Unsupported artifact format: $ARTIFACT_FORMAT"
+              exit 1
+              ;;
+          esac
+
+          if [ "$SIGNING_MODE" = "signed" ]; then
+            ./gradlew $TASKS --stacktrace
+          else
+            ./gradlew $TASKS --init-script "$INIT_SCRIPT" --stacktrace
+          fi
+
+      - name: Clean up temporary signing files
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/my-upload-key.jks" "$RUNNER_TEMP/unsigned-release.init.gradle"
+
+      - name: Record release build summary
+        if: success()
+        env:
+          SIGNING_MODE: ${{ steps.signing.outputs.signing_mode }}
+          ARTIFACT_FORMAT: ${{ inputs.artifact_format }}
+        run: |
+          {
+            echo "## Nihongo Academy Release Build Summary"
+            echo ""
+            echo "- **Build Variant:** \`release\`"
+            echo "- **Signing Status:** \`${SIGNING_MODE^^}\`"
+            echo "- **Artifact Format:** \`${ARTIFACT_FORMAT}\`"
+            echo "- **Play Store Publishing:** Disabled (manual review required)"
+            echo "- **GitHub Release Creation:** Disabled"
+            if [ "$SIGNING_MODE" = "unsigned" ]; then
+              echo ""
+              echo "> **Note:** This release build is **UNSIGNED** because signing secrets (\`RELEASE_KEYSTORE_BASE64\`, \`STORE_PASSWORD\`, \`KEY_PASSWORD\`) are not configured in repository secrets. Do not distribute unsigned builds directly to Google Play."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Release APK artifact
+        if: success() && (inputs.artifact_format == 'apk' || inputs.artifact_format == 'both')
+        uses: actions/upload-artifact@v4
+        with:
+          name: nihongo-academy-release-${{ steps.signing.outputs.signing_mode }}-apk-${{ github.run_number }}
+          path: app/build/outputs/apk/release/*.apk
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Upload Release AAB artifact
+        if: success() && (inputs.artifact_format == 'aab' || inputs.artifact_format == 'both')
+        uses: actions/upload-artifact@v4
+        with:
+          name: nihongo-academy-release-${{ steps.signing.outputs.signing_mode }}-aab-${{ github.run_number }}
+          path: app/build/outputs/bundle/release/*.aab
+          retention-days: 30
+          if-no-files-found: error
