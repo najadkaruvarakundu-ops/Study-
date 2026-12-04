@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 2,
+  "description": "Nihongo Academy Additive Curriculum Expansion Manifest (Non-destructive, duplicate-safe batches)",
+  "batches": [
+    {
+      "batchId": "kanji_joyo_01_g1_g2",
+      "datasetType": "KANJI_JOYO",
+      "assetPath": "curriculum/kanji_joyo_batch_01.json",
+      "version": 1
+    },
+    {
+      "batchId": "kanji_joyo_02_g3",
+      "datasetType": "KANJI_JOYO",
+      "assetPath": "curriculum/kanji_joyo_batch_02.json",
+      "version": 1
+    },
+    {
+      "batchId": "kanji_joyo_03_g4",
+      "datasetType": "KANJI_JOYO",
+      "assetPath": "curriculum/kanji_joyo_batch_03.json",
+      "version": 1
+    },
+    {
+      "batchId": "kanji_joyo_04_g5",
+      "datasetType": "KANJI_JOYO",
+      "assetPath": "curriculum/kanji_joyo_batch_04.json",
+      "version": 1
+    },
+    {
+      "batchId": "kanji_joyo_05_g6",
+      "datasetType": "KANJI_JOYO",
+      "assetPath": "curriculum/kanji_joyo_batch_05.json",
+      "version": 1
+    },
+    {
+      "batchId": "kanji_joyo_06_sec1",
+      "datasetType": "KANJI_JOYO",
+      "assetPath": "curriculum/kanji_joyo_batch_06.json",
+      "version": 1
+    },
+    {
+      "batchId": "kanji_joyo_07_sec2",
+      "datasetType": "KANJI_JOYO",
+      "assetPath": "curriculum/kanji_joyo_batch_07.json",
+      "version": 1
+    },
+    {
+      "batchId": "kanji_joyo_08_sec3",
+      "datasetType": "KANJI_JOYO",
+      "assetPath": "curriculum/kanji_joyo_batch_08.json",
+      "version": 1
+    },
+    {
+      "batchId": "kanji_joyo_09_sec4",
+      "datasetType": "KANJI_JOYO",
+      "assetPath": "curriculum/kanji_joyo_batch_09.json",
+      "version": 1
+    },
+    {
+      "batchId": "kanji_joyo_10_sec5",
+      "datasetType": "KANJI_JOYO",
+      "assetPath": "curriculum/kanji_joyo_batch_10.json",
+      "version": 1
+    },
+    {
+      "batchId": "kanji_joyo_11_sec6",
+      "datasetType": "KANJI_JOYO",
+      "assetPath": "curriculum/kanji_joyo_batch_11.json",
+      "version": 1
+    },
+    {
+      "batchId": "kanji_joyo_12_complete",
+      "datasetType": "KANJI_JOYO",
+      "assetPath": "curriculum/kanji_joyo_batch_12.json",
+      "version": 1
+    },
+    {
+      "batchId": "kanji_jinmeiyo_01_ref",
+      "datasetType": "KANJI_JINMEIYO",
+      "assetPath": "curriculum/kanji_jinmeiyo_batch_01.json",
+      "version": 1
+    },
+    {
+      "batchId": "vocab_expansion_01",
+      "datasetType": "VOCABULARY",
+      "assetPath": "curriculum/vocab_expansion_batch_01.json",
+      "version": 1
+    },
+    {
+      "batchId": "grammar_n5_n1_01",
+      "datasetType": "GRAMMAR",
+      "assetPath": "curriculum/grammar_n5_n1_batch_01.json",
+      "version": 1
+    },
+    {
+      "batchId": "lessons_expansion_01",
+      "datasetType": "LESSONS",
+      "assetPath": "curriculum/lessons_expansion_batch_01.json",
+      "version": 1
+    },
+    {
+      "batchId": "questions_expansion_01",
+      "datasetType": "QUESTIONS",
+      "assetPath": "curriculum/questions_expansion_batch_01.json",
+      "version": 1
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "description": "Expanded Lessons Batch 1 (Romaji A–Z, Special Kana, Complete Jōyō/Jinmeiyō Kanji, N3–N1 Grammar, Business Keigo, Advanced News Reading)",
+  "items": [
+    {
+      "id": "les_romaji_1",
+      "moduleType": "ROMAJI",
+      "titleJa": "ローマ字 A〜Z 発音マスター",
+      "titleEn": "Romaji A–Z & Hepburn Pronunciation Guide",
+      "titleMl": "റോമാജി A–Z ഉച്ചാരണ പഠനം",
+      "level": "A1 / N5",
+      "summaryEn": "Master every A–Z letter, Hepburn romanization rules, long vowels, and Malayalam phonetic mappings.",
+      "summaryMl": "A മുതൽ Z വരെയുള്ള എല്ലാ അക്ഷരങ്ങളും ജാപ്പനീസ് ഉച്ചാരണ നിയമങ്ങളും മലയാളം ശബ്ദസഹായത്തോടെ പഠിക്കാം.",
+      "summaryJa": "ヘボン式ローマ字のA〜Z発音ルール、長音・促音の表記を体系的に学びます。",
+      "estimatedMinutes": 12,
+      "sortOrder": 8
+    },
+    {
+      "id": "les_kana_3",
+      "moduleType": "KANA",
+      "titleJa": "特殊仮名・小さい文字・外来語表記",
+      "titleEn": "Special Kana, Small Characters & Extended Katakana",
+      "titleMl": "പ്രത്യേക കാന, ചെറിയ അക്ഷരങ്ങൾ & കറ്റക്കാന സംയോജനങ്ങൾ",
+      "level": "A1 / N5",
+      "summaryEn": "Learn small っ/ッ (sokuon), long vowel mark ー, small vowels, and foreign loanword pairs like ティ, ファ, ヴァ.",
+      "summaryMl": "ചെറിയ っ/ッ, ദീർഘസ്വര ചിഹ്നം ー, വിദേശ പദങ്ങളിലെ പ്രത്യേക കറ്റക്കാന സംയോജനങ്ങൾ (ティ, ファ, ヴァ) എന്നിവ പഠിക്കാം.",
+      "summaryJa": "促音（っ・ッ）、長音記号（ー）、小書き文字と外来語の拡張カタカナを習得します。",
+      "estimatedMinutes": 15,
+      "sortOrder": 9
+    },
+    {
+      "id": "les_kanji_2",
+      "moduleType": "KANJI",
+      "titleJa": "常用漢字 2,136字 コンプリート演習",
+      "titleEn": "Complete 2,136 Jōyō Kanji Curriculum (N5–N1)",
+      "titleMl": "സമ്പൂർണ്ണ 2,136 ജോയോ കാഞ്ചി പഠനം (N5–N1)",
+      "level": "N5–N1",
+      "summaryEn": "Explore all 2,136 official Jōyō Kanji by JLPT level and school grade with readings, strokes, and Malayalam meanings.",
+      "summaryMl": "ഔദ്യോഗിക 2,136 ജോയോ കാഞ്ചികളും JLPT ലെവൽ അനുസരിച്ച് ഉച്ചാരണവും സ്ട്രോക്കുകളും മലയാളം അർത്ഥവും സഹിതം പഠിക്കാം.",
+      "summaryJa": "常用漢字2,136字をJLPTレベル・学年別に音読み・訓読み・画数とともに網羅します。",
+      "estimatedMinutes": 30,
+      "sortOrder": 10
+    },
+    {
+      "id": "les_kanji_3",
+      "moduleType": "KANJI",
+      "titleJa": "人名用漢字 リファレンス講座",
+      "titleEn": "Jinmeiyō Kanji Name & Culture Reference",
+      "titleMl": "ജിൻമെയ്യോ പേരുകളുടെ കാഞ്ചി റഫറൻസ്",
+      "level": "Reference",
+      "summaryEn": "Recognize traditional Japanese personal name and cultural Jinmeiyō Kanji encountered at work and daily life.",
+      "summaryMl": "ജാപ്പനീസ് പേരുകളിലും സംസ്കാരത്തിലും ഉപയോഗിക്കുന്ന ജിൻമെയ്യോ കാഞ്ചികൾ തിരിച്ചറിയാൻ പഠിക്കാം.",
+      "summaryJa": "日本の氏名や地名・文化表現によく使われる人名用漢字をリファレンス形式で学びます。",
+      "estimatedMinutes": 20,
+      "sortOrder": 11
+    },
+    {
+      "id": "les_gram_n3",
+      "moduleType": "GRAMMAR",
+      "titleJa": "JLPT N3 中級文法マスター",
+      "titleEn": "JLPT N3 Intermediate Grammar Patterns",
+      "titleMl": "JLPT N3 ഇന്റർമീഡിയറ്റ് വ്യാകരണം",
+      "level": "N3",
+      "summaryEn": "Master essential intermediate patterns: おかげで/せいで, うちに, ように/ために, わけではない, ことになっている.",
+      "summaryMl": "ദൈനംദിന സംഭാഷണത്തിനും ജോലിസ്ഥലത്തിനും ആവശ്യമായ N3 വ്യാകരണ നിയമങ്ങൾ ഉദാഹരണങ്ങളിലൂടെ പഠിക്കാം.",
+      "summaryJa": "日常会話から職場まで頻出するN3中級文法表現を例文付きで習得します。",
+      "estimatedMinutes": 25,
+      "sortOrder": 12
+    },
+    {
+      "id": "les_gram_n2",
+      "moduleType": "GRAMMAR",
+      "titleJa": "JLPT N2 ビジネス・上級準備文法",
+      "titleEn": "JLPT N2 Business & Upper-Intermediate Grammar",
+      "titleMl": "JLPT N2 ബിസിനസ് & അപ്പർ-ഇന്റർമീഡിയറ്റ് വ്യാകരണം",
+      "level": "N2",
+      "summaryEn": "Learn formal workplace grammar: に基づいて, に関して, ざるを得ない, にもかかわらず, 次第, に伴って.",
+      "summaryMl": "ജാപ്പനീസ് ഓഫീസുകളിലും ഔദ്യോഗിക രേഖകളിലും ഉപയോഗിക്കുന്ന N2 വ്യാകരണ ഘടനകൾ പഠിക്കാം.",
+      "summaryJa": "会議・報告書・ニュースで使われるN2レベルのフォーマル文法を習得します。",
+      "estimatedMinutes": 25,
+      "sortOrder": 13
+    },
+    {
+      "id": "les_gram_n1",
+      "moduleType": "GRAMMAR",
+      "titleJa": "JLPT N1 最上級・論説文法",
+      "titleEn": "JLPT N1 Advanced & Literary Grammar",
+      "titleMl": "JLPT N1 അഡ്വാൻസ്ഡ് വ്യാകരണം",
+      "level": "N1",
+      "summaryEn": "Master high-level N1 grammar: を余儀なくされる, に際して, ともなると, に先立って, を踏まえて, 極まりない.",
+      "summaryMl": "പത്രവാർത്തകളിലും ഉന്നത ബിസിനസ് ചർച്ചകളിലും ഉപയോഗിക്കുന്ന N1 വ്യാകരണ ഘടനകൾ സ്വായത്തമാക്കാം.",
+      "summaryJa": "新聞社説・契約書・公式スピーチで用いられるN1最上級文法を学びます。",
+      "estimatedMinutes": 30,
+      "sortOrder": 14
+    },
+    {
+      "id": "les_adv_keigo",
+      "moduleType": "ADVANCED",
+      "titleJa": "ビジネス敬語・電話・メール実践コース",
+      "titleEn": "Advanced Business Keigo, Phone & Email Mastery",
+      "titleMl": "അഡ്വാൻസ്ഡ് ബിസിനസ് കെയ്ഗോ & ഇമെയിൽ കോഴ്സ്",
+      "level": "N2–N1",
+      "summaryEn": "Command Sonkeigo, Kenjougo, cushion phrases, business email openings, and professional Japanese etiquette.",
+      "summaryMl": "സോൺകെയ്ഗോ, കെഞ്ചോഗോ, പ്രൊഫഷണൽ ഇമെയിൽ രീതികൾ, ഫോൺ സംഭാഷണ മര്യാദകൾ എന്നിവ പഠിക്കാം.",
+      "summaryJa": "尊敬語・謙譲語・クッション言葉、ビジネスメールと電話応対の実践スキルを磨きます。",
+      "estimatedMinutes": 25,
+      "sortOrder": 15
+    },
+    {
+      "id": "les_adv_news",
+      "moduleType": "ADVANCED",
+      "titleJa": "上級読解・ニュース・論説文コース",
+      "titleEn": "Advanced Reading, News & Formal Written Style",
+      "titleMl": "അഡ്വാൻസ്ഡ് വായന & ജാപ്പനീസ് വാർത്താ ശൈലി",
+      "level": "N2–N1",
+      "summaryEn": "Decode Japanese news headlines, である formal writing style, technical reports, and analytical essays.",
+      "summaryMl": "ജാപ്പനീസ് വാർത്താ തലക്കെട്ടുകൾ, である ശൈലി, സാങ്കേതിക റിപ്പോർട്ടുകൾ എന്നിവ മനസ്സിലാക്കാൻ പഠിക്കാം.",
+      "summaryJa": "ニュース記事や「である」体の論説文、技術報告書の読解力を養成します。",
+      "estimatedMinutes": 25,
+      "sortOrder": 16
+    }
+  ]
+}

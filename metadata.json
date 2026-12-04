@@ -1,0 +1,6 @@
+{
+  "name": "Nihongo Academy",
+  "description": "Offline-first Japanese language learning platform for Malayalam, English, and Japanese speakers covering Kana, Vocabulary, Kanji, Grammar, JLPT N5-N1, JFT-Basic A2, and Japanese Workplace communication.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
